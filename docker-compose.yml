@@ -1,0 +1,72 @@
+version: "3.9"
+
+services:
+  keycloak:
+    # ایمیج Keycloak که با Dockerfile خودمون ساخته می‌شود
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: my-keycloak:26.3.3-custom
+    container_name: keycloak
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+
+      # دیتابیس Postgres
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://db:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: keycloak
+
+      # HTTP روی پورت 8080 فعال باشد
+      KC_HTTP_ENABLED: "true"
+      KC_HOSTNAME_STRICT: "false"
+      # اگر بعداً پشت nginx / proxy رفت، می‌توان اضافه کرد:
+      # KC_PROXY_HEADERS: xforwarded
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    ports:
+      - "8080:8080"
+
+    restart: unless-stopped
+
+    # برای پایدار بودن دیتا Keycloak (اختیاری)
+    # volumes:
+    #   - keycloak_data:/opt/keycloak/data
+
+  swagger-ui:
+    # Swagger UI برای openapi.yaml لوکال
+    image: swaggerapi/swagger-ui:latest
+    container_name: keycloak-swagger
+    environment:
+      SWAGGER_JSON: /foo/openapi.yaml
+    volumes:
+      - ./openapi.yaml:/foo/openapi.yaml:ro
+    ports:
+      - "8081:8080"
+    depends_on:
+      - keycloak
+    restart: unless-stopped
+
+  db:
+    image: postgres:16
+    container_name: keycloak-db
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: keycloak
+    volumes:
+      - keycloak_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  keycloak_db:
+  # keycloak_data:

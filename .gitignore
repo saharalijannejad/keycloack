@@ -1,0 +1,117 @@
+# =====================
+# OS stuff
+# =====================
+.DS_Store
+
+# =====================
+# IDEs
+# =====================
+
+# IntelliJ
+.idea
+*.iml
+!.idea/icon.png
+
+# Eclipse
+.project
+.settings
+.classpath
+.factorypath
+
+# NetBeans
+nbactions.xml
+nb-configuration.xml
+catalog.xml
+nbproject
+
+# VS Code
+*.code-workspace
+.vscode/
+
+# =====================
+# Compiled / binary files
+# =====================
+*.com
+*.class
+*.dll
+*.exe
+*.o
+*.so
+
+# =====================
+# Archives (NEVER commit)
+# =====================
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# =====================
+# Python
+# =====================
+*.pyc
+
+# =====================
+# Logs / runtime
+# =====================
+*.log
+.attach_pid*
+
+# =====================
+# Maven / Gradle build output (CRITICAL)
+# =====================
+**/target/
+**/build/
+
+# =====================
+# Bin folders
+# =====================
+bin/
+!**/quarkus/dist/src/main/content/bin/
+!**/quarkus/dist/src/main/content/bin/*.sh
+!**/quarkus/dist/src/main/content/bin/*.bat
+
+# =====================
+# Maven shade
+# =====================
+*dependency-reduced-pom.xml
+
+# =====================
+# Tests
+# =====================
+*offline-token.txt
+
+# =====================
+# Quarkus runtime / ephemeral
+# =====================
+quarkus/data/*.db
+
+# =====================
+# Jakarta / tooling
+# =====================
+.metadata/
+*.versionsBackup
+
+# =====================
+# IMPORTANT: include dist *sources* but NOT build outputs
+# =====================
+
+# allow dist source directories
+!/quarkus/dist
+!/quarkus/**/src/**/dist
+
+# but ALWAYS ignore dist build artifacts
+quarkus/dist/target/
+**/dist/target/
+
+# =====================
+# Environment
+# =====================
+.sdkmanrc
+.java-version
+.env
+.env.test

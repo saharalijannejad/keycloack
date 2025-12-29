@@ -1,0 +1,42 @@
+# -----------------------------
+# Docker Ignore for Keycloak Build
+# -----------------------------
+
+# Build outputs
+target/
+**/target/
+quarkus/dist/target/
+quarkus/test-output/
+build/
+dist/
+out/
+
+# IDE configs
+.idea/
+.vscode/
+*.iml
+
+# Version control
+.git/
+.gitignore
+.gitattributes
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node/npm stuff (در صورت وجود admin-ui)
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+
+# Maven cache (نباید کپی شود)
+.mvn/
+.m2/
+
+# Temporary files
+tmp/
+*.tmp
+*.log
+*.bak

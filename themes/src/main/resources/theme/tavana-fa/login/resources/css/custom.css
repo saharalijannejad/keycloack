@@ -1,0 +1,55 @@
+@font-face {
+    font-family: 'Vazir';
+    src: url('../fonts/Vazir.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+html, body {
+    font-family: 'Vazir', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    direction: rtl;
+    text-align: right;
+}
+
+.login-pf body,
+.login-pf-page,
+#kc-content,
+#kc-form,
+#kc-form-wrapper {
+    direction: rtl;
+    text-align: right;
+}
+
+#kc-form .form-group label,
+#kc-form .form-group input,
+#kc-form .form-group select,
+#kc-form .form-group button {
+    text-align: right;
+}
+
+#kc-form .checkbox label {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 6px;
+}
+
+#kc-login {
+    font-weight: 600;
+    padding-inline: 24px;
+    border-radius: 6px;
+}
+
+#kc-header-wrapper {
+    direction: rtl;
+    text-align: center;
+}
+
+#kc-form-options,
+#kc-form-options a,
+#kc-registration,
+#kc-registration a {
+    direction: rtl;
+    text-align: right;
+}
